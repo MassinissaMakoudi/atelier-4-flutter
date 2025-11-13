@@ -14,6 +14,9 @@ class MyWidget extends StatefulWidget {
 class _MyWidgetState extends State<MyWidget> {
   int compteur = 0;
 
+  
+  double degre = 0;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -27,11 +30,10 @@ class _MyWidgetState extends State<MyWidget> {
 
               SizedBox(height: 20),
 
-              // 👉 Les 3 boutons dans un Row (Étape 4)
+              
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Bouton décrémenter
                   IconButton(
                     onPressed: () {
                       setState(() {
@@ -40,10 +42,7 @@ class _MyWidgetState extends State<MyWidget> {
                     },
                     icon: Icon(Icons.remove),
                   ),
-
                   SizedBox(width: 10),
-
-                  // Bouton réinitialiser
                   IconButton(
                     onPressed: () {
                       setState(() {
@@ -52,10 +51,7 @@ class _MyWidgetState extends State<MyWidget> {
                     },
                     icon: Icon(Icons.refresh),
                   ),
-
                   SizedBox(width: 10),
-
-                  // Bouton incrémenter
                   IconButton(
                     onPressed: () {
                       setState(() {
@@ -66,6 +62,26 @@ class _MyWidgetState extends State<MyWidget> {
                   ),
                 ],
               ),
+
+              SizedBox(height: 30),
+
+              
+              Text("Merci de choisir le degré de rotation"),
+
+              
+              Slider(
+                value: degre,
+                min: 0,
+                max: 360,
+                onChanged: (value) {
+                  setState(() {
+                    degre = value;
+                  });
+                },
+              ),
+
+              
+              Text("Le degré choisi est ${degre.toStringAsFixed(0)}°"),
             ],
           ),
         ),
