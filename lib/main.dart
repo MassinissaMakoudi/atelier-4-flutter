@@ -13,6 +13,7 @@ class MyWidget extends StatefulWidget {
 
 class _MyWidgetState extends State<MyWidget> {
   int compteur = 0;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -21,39 +22,50 @@ class _MyWidgetState extends State<MyWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Atelier 4 -Stateful Widget"),
-              Text("la valeur du compteur est: $compteur"),
-             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                 ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    compteur++;
-                  });
-                },
-                child: Text("+"),
-              ),
+              Text("Atelier 4 - StatefulWidget"),
+              Text("La valeur du compteur est : $compteur"),
 
-               ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    compteur--;
-                  });
-                },
-                child: Text("-"),
-              ),
+              SizedBox(height: 20),
 
-               ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    compteur=0;
-                  });
-                },
-                child: Text("Réinitialiser"),
+              // 👉 Les 3 boutons dans un Row (Étape 4)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Bouton décrémenter
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur--;
+                      });
+                    },
+                    icon: Icon(Icons.remove),
+                  ),
+
+                  SizedBox(width: 10),
+
+                  // Bouton réinitialiser
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur = 0;
+                      });
+                    },
+                    icon: Icon(Icons.refresh),
+                  ),
+
+                  SizedBox(width: 10),
+
+                  // Bouton incrémenter
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur++;
+                      });
+                    },
+                    icon: Icon(Icons.add),
+                  ),
+                ],
               ),
-              ],
-             )
             ],
           ),
         ),
@@ -61,4 +73,3 @@ class _MyWidgetState extends State<MyWidget> {
     );
   }
 }
-
